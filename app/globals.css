@@ -2,15 +2,15 @@
 
 :root {
   /* Base */
-  --background: #ffffff;
+  --background: #d5d0c7;
   --surface: #f8fafc;
 
   /* Text */
-  --foreground: #111827;
-  --foreground-muted: #6b7280;
+  --foreground: #281c1a;
+  --foreground-muted: rgba(40, 28, 26, 0.6);
 
   /* Primary */
-  --primary: #3b82f6;
+  --primary: #281c1a;
   --primary-foreground: #ffffff;
 
   /* Border */

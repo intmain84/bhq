@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useScrollVisibility() {
-  const [visible, setVisible] = useState(true);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [hasScrolled, setHasScrolled] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -13,8 +13,10 @@ export function useScrollVisibility() {
 
       const shouldBeVisible = currentY < lastScrollY.current || currentY < 10;
 
-      setVisible((prev) => (prev !== shouldBeVisible ? shouldBeVisible : prev));
-      setIsScrolled(currentY > 10);
+      setIsVisible((prev) =>
+        prev !== shouldBeVisible ? shouldBeVisible : prev,
+      );
+      setHasScrolled(currentY > 10);
 
       lastScrollY.current = currentY;
     };
@@ -26,5 +28,5 @@ export function useScrollVisibility() {
     };
   }, []);
 
-  return { visible, isScrolled };
+  return { isVisible, hasScrolled };
 }

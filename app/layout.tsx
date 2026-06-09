@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${mainFont.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col p-px">
+      <body className="min-h-full flex flex-col p-px bg-background">
         <StateWrapper>{children}</StateWrapper>
       </body>
     </html>
